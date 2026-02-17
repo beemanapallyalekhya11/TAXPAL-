@@ -1,0 +1,16 @@
+const express = require("express");
+const router = express.Router();
+const transactionController = require("../controllers/transactionController");
+const authMiddleware = require("../middleware/authMiddleware");
+
+// All routes require authentication
+router.use(authMiddleware);
+
+router.get("/", transactionController.getAllTransactions);
+router.get("/:id", transactionController.getTransactionById);
+router.post("/", transactionController.createTransaction);
+router.put("/:id", transactionController.updateTransaction);
+router.delete("/:id", transactionController.deleteTransaction);
+router.get("/type/:type", transactionController.getTransactionsByType);
+
+module.exports = router;
